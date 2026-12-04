@@ -1,8 +1,0 @@
-.gradle/
-build/
-app/build/
-local.properties
-.kotlin/
-# The release key and its passwords never go into Git.
-*.keystore
-keystore.properties
