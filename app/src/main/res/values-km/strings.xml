@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Khmer: used when the device's language is Khmer. Names stay the same as in values/. -->
+<resources>
+    <string name="shortcut_orders">ការកុម្ម៉ង់</string>
+    <string name="mark_ready">រួចរាល់</string>
+    <string name="order_for">%1$s សម្រាប់ %2$s</string>
+    <!-- Khmer has no plural forms: one "other" form for every number. -->
+    <plurals name="orders_waiting">
+        <item quantity="other">ការកុម្ម៉ង់ %d កំពុងរង់ចាំ</item>
+    </plurals>
+</resources>
