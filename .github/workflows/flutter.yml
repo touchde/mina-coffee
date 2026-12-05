@@ -4,12 +4,30 @@ name: Flutter
 on:
   push:
     branches: [main]
-    paths: ["flutter/**", ".github/workflows/flutter.yml"]
   pull_request:
-    paths: ["flutter/**", ".github/workflows/flutter.yml"]
 
 jobs:
+  # Every pull request runs this workflow, so the required check "server" always reports.
+  changes:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      flutter: ${{ steps.filter.outputs.flutter }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            flutter:
+                - "flutter/**"
+                - ".github/workflows/flutter.yml"
   flutter:
+    needs: changes
+    # Skipped when nothing in server/ changed; a skipped job counts as passed.
+    if: needs.changes.outputs.flutter == 'true'
     runs-on: ubuntu-24.04
     defaults:
       run:
