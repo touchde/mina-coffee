@@ -14,7 +14,7 @@ jobs:
       contents: read
       pull-requests: read
     outputs:
-      flutter: ${{ steps.filter.outputs.flutter }}
+      did_flutter_change: ${{ steps.filter.outputs.flutter }}
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v4
@@ -27,7 +27,7 @@ jobs:
   flutter:
     needs: changes
     # Skipped when nothing in server/ changed; a skipped job counts as passed.
-    if: needs.changes.outputs.flutter == 'true'
+    if: needs.changes.outputs.did_flutter_change == 'true'
     runs-on: ubuntu-24.04
     defaults:
       run:
