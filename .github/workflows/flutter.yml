@@ -4,9 +4,9 @@ name: Flutter
 on:
   push:
     branches: [main]
-    paths: ["server/**", ".github/workflows/flutter.yml"]
+    paths: ["flutter/**", ".github/workflows/flutter.yml"]
   pull_request:
-    paths: ["server/**", ".github/workflows/flutter.yml"]
+    paths: ["flutter/**", ".github/workflows/flutter.yml"]
 
 jobs:
   flutter:
